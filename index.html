@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NavixTrade — Invest in USDT</title>
+  <style>
+    :root {
+      --bg-top: #0c1930;
+      --bg-bottom: #050911;
+      --card: rgba(16, 28, 48, 0.92);
+      --border: rgba(255, 255, 255, 0.14);
+      --gold: #f5b942;
+      --gold-dark: #d99b1e;
+      --green: #22c55e;
+      --tg: #29a9ea;
+      --wa: #25d366;
+      --text: #ffffff;
+      --muted: #b8c4d9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 20px 16px 40px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top center, #142c54 0%, var(--bg-top) 45%, var(--bg-bottom) 100%);
+      color: var(--text);
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .brand {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .brand span { color: var(--gold); }
+    .tagline {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f7c957, var(--gold-dark));
+      color: #121212;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .hero {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 1.95rem;
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .hero h1 .usdt { color: var(--green); }
+    .hero h1 .gold { color: var(--gold); }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    /* Upper Action Card */
+    .action-card {
+      max-width: 440px;
+      margin: 0 auto 24px;
+      padding: 22px 20px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid rgba(245, 185, 66, 0.35);
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+    .action-card h2 {
+      margin: 0 0 4px;
+      font-size: 1.35rem;
+    }
+    .action-card .sub {
+      margin: 0 0 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .redirect-text {
+      margin: 0 0 7px;
+      font-size: 0.84rem;
+      color: #8fd3f4;
+    }
+    .bar {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .bar > span {
+      display: block;
+      height: 100%;
+      width: 100%;
+      background: var(--tg);
+      transform-origin: left center;
+      transition: transform 3s linear;
+    }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 0.98rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-tg { background: var(--tg); color: #ffffff; }
+    .btn-wa { background: var(--wa); color: #05210e; }
+
+    /* Trust Badges */
+    .badges {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .badge {
+      padding: 10px 8px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.78rem;
+      color: #e6ecf7;
+      font-weight: 600;
+    }
+
+    /* Packages */
+    .section-title {
+      text-align: center;
+      margin: 0 0 14px;
+    }
+    .section-title span {
+      display: inline-block;
+      padding: 7px 22px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f7c957, var(--gold-dark));
+      color: #111;
+      font-weight: 800;
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+    }
+    .packages {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .pkg {
+      background: rgba(10, 20, 38, 0.92);
+      border: 1px solid rgba(245, 185, 66, 0.55);
+      border-radius: 14px;
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .pkg:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+    }
+    .pkg.active {
+      border-color: var(--green);
+      box-shadow: 0 0 0 1px var(--green);
+    }
+    .pkg-name {
+      font-size: 0.78rem;
+      color: #dbe4f3;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .pkg-in {
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+    .pkg-out {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin: 4px 0 8px;
+    }
+    .pkg-time {
+      display: inline-block;
+      width: 100%;
+      padding: 4px 6px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f7c957, var(--gold-dark));
+      color: #111;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    /* PayPal Banner */
+    .payment-banner {
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: rgba(15, 29, 52, 0.9);
+      border: 1px solid rgba(245, 185, 66, 0.45);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .payment-banner strong { color: var(--gold); }
+    .payment-note {
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .growth-note {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .disclaimer {
+      text-align: center;
+      margin: 0;
+      font-size: 0.76rem;
+      color: #93a1b5;
+      line-height: 1.4;
+    }
+
+    @media (max-width: 700px) {
+      .badges { grid-template-columns: repeat(2, 1fr); }
+      .packages { grid-template-columns: repeat(2, 1fr); }
+      .packages .pkg:last-child { grid-column: span 2; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        Navix<span>Trade</span>
+        <span class="tagline">Trade Smart. Grow More.</span>
+      </div>
+      <div class="pill">For Our Valued Global Investors</div>
+    </header>
+
+    <section class="hero">
+      <h1>INVEST IN <span class="usdt">USDT</span> &amp; <span class="gold">GET HIGH RETURNS</span></h1>
+      <p>with Our AI-Powered Crypto Trading System</p>
+    </section>
+
+    <section class="action-card">
+      <h2>Invest Now</h2>
+      <p class="sub" id="selectedPlan">Message our team directly to get started.</p>
+      <p class="redirect-text" id="status">Opening Telegram in <strong id="count">3</strong> seconds...</p>
+      <div class="bar"><span id="fill"></span></div>
+      <div class="actions">
+        <a id="tgLink" class="btn btn-tg" href="https://t.me/navixcrypto?text=I%20want%20to%20invest">
+          Msg Now to Our Team (Telegram)
+        </a>
+        <a id="waLink" class="btn btn-wa" href="https://wa.me/917791059340?text=I%20want%20to%20invest">
+          Chat on WhatsApp
+        </a>
+      </div>
+    </section>
+
+    <section class="badges">
+      <div class="badge">100% Secure &amp; Transparent</div>
+      <div class="badge">Instant Profits</div>
+      <div class="badge">24/7 Support</div>
+      <div class="badge">Trusted by Global Investors</div>
+    </section>
+
+    <h2 class="section-title"><span>INVESTMENT PACKAGES</span></h2>
+    <section class="packages" id="packages">
+      <div class="pkg" data-plan="Starter Plan ($100 USDT -> $400 USDT in 50 Min)">
+        <div class="pkg-name">Starter Plan</div>
+        <div class="pkg-in">$100 USDT</div>
+        <div class="pkg-out">→ $400 USDT</div>
+        <div class="pkg-time">in 50 Min</div>
+      </div>
+      <div class="pkg" data-plan="Silver Plan ($250 USDT -> $1,000 USDT in 50 Min)">
+        <div class="pkg-name">Silver Plan</div>
+        <div class="pkg-in">$250 USDT</div>
+        <div class="pkg-out">→ $1,000 USDT</div>
+        <div class="pkg-time">in 50 Min</div>
+      </div>
+      <div class="pkg" data-plan="Gold Plan ($500 USDT -> $2,000 USDT in 50 Min)">
+        <div class="pkg-name">Gold Plan</div>
+        <div class="pkg-in">$500 USDT</div>
+        <div class="pkg-out">→ $2,000 USDT</div>
+        <div class="pkg-time">in 50 Min</div>
+      </div>
+      <div class="pkg" data-plan="Platinum Plan ($1,000 USDT -> $4,000 USDT in 50 Min)">
+        <div class="pkg-name">Platinum Plan</div>
+        <div class="pkg-in">$1,000 USDT</div>
+        <div class="pkg-out">→ $4,000 USDT</div>
+        <div class="pkg-time">in 50 Min</div>
+      </div>
+      <div class="pkg" data-plan="Diamond Plan ($2,500 USDT -> $10,000 USDT in 50 Min)">
+        <div class="pkg-name">Diamond Plan</div>
+        <div class="pkg-in">$2,500 USDT</div>
+        <div class="pkg-out">→ $10,000 USDT</div>
+        <div class="pkg-time">in 50 Min</div>
+      </div>
+    </section>
+
+    <section class="payment-banner">
+      <div class="payment-note">Send Payment via <strong>PayPal</strong> and Invest Your Fund Today!</div>
+      <div class="growth-note">Your Financial Growth, Our Priority!</div>
+    </section>
+
+    <p class="disclaimer">Digital assets involve market risk. Terms and eligibility apply.</p>
+  </div>
+
+  <script>
+    const BASE_TG = "https://t.me/navixcrypto";
+    const BASE_WA = "https://wa.me/917791059340";
+    const REDIRECT_MS = 3000;
+
+    let currentMsg = "I want to invest";
+
+    const tgLink = document.getElementById("tgLink");
+    const waLink = document.getElementById("waLink");
+    const countEl = document.getElementById("count");
+    const statusEl = document.getElementById("status");
+    const fillEl = document.getElementById("fill");
+    const selectedPlanEl = document.getElementById("selectedPlan");
+    const pkgCards = document.querySelectorAll(".pkg");
+
+    function updateLinks(msg) {
+      const encoded = encodeURIComponent(msg);
+      tgLink.href = `${BASE_TG}?text=${encoded}`;
+      waLink.href = `${BASE_WA}?text=${encoded}`;
+    }
+
+    requestAnimationFrame(() => {
+      fillEl.style.transform = "scaleX(0)";
+    });
+
+    const start = Date.now();
+    const timer = setInterval(() => {
+      const remaining = Math.max(0, Math.ceil((REDIRECT_MS - (Date.now() - start)) / 1000));
+      countEl.textContent = String(remaining);
+      if (remaining <= 0) {
+        clearInterval(timer);
+        window.location.replace(tgLink.href);
+      }
+    }, 200);
+
+    function pauseRedirect(reason) {
+      clearInterval(timer);
+      fillEl.style.transition = "none";
+      statusEl.textContent = reason;
+    }
+
+    waLink.addEventListener("click", () => pauseRedirect("Redirect paused."));
+
+    pkgCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        pkgCards.forEach((c) => c.classList.remove("active"));
+        card.classList.add("active");
+        const plan = card.dataset.plan;
+        currentMsg = `I want to invest in ${plan}`;
+        updateLinks(currentMsg);
+        selectedPlanEl.textContent = `Selected: ${plan}`;
+        pauseRedirect("Redirect paused. Tap Telegram or WhatsApp above to continue.");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+  </script>
+</body>
+</html>
